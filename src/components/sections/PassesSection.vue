@@ -26,13 +26,15 @@ const cards = [
 <template>
   <section class="w-full bg-surface-1 py-section">
     <SiteContainer>
-      <SectionTitle
-        badge="Passes"
-        heading="Design unique experiences"
-        subheading="Configure any kind of membership pass with customisable design and deepen the relationship with those that matter to your business."
-        :center-on-mobile="true"
-      />
-      <div class="mt-title-gap flex flex-wrap gap-[var(--bento-grid-gap,4px)]">
+      <div v-reveal>
+        <SectionTitle
+          badge="Passes"
+          heading="Design unique experiences"
+          subheading="Configure any kind of membership pass with customisable design and deepen the relationship with those that matter to your business."
+          :center-on-mobile="true"
+        />
+      </div>
+      <div v-reveal="{ stagger: 0.1 }" class="mt-title-gap flex flex-wrap gap-[var(--bento-grid-gap,4px)]">
         <div
           v-for="card in cards"
           :key="card.title"

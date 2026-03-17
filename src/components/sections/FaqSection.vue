@@ -36,7 +36,7 @@ const faqItems = [
   <section class="w-full bg-surface-1 py-section">
     <SiteContainer>
       <div class="flex flex-col gap-8 lg:flex-row lg:gap-6">
-        <div class="w-full shrink-0 lg:sticky lg:top-28 lg:w-[var(--grid-col-4)] lg:self-start">
+        <div v-reveal class="w-full shrink-0 lg:sticky lg:top-28 lg:w-[var(--grid-col-4)] lg:self-start">
           <SectionTitle
             badge="Support"
             heading="FAQ"
@@ -47,7 +47,7 @@ const faqItems = [
             <ArrowLink label="Help center" href="https://support.intreehub.com/" />
           </div>
         </div>
-        <div class="flex-1">
+        <div v-reveal="{ delay: 0.15 }" class="flex-1">
           <BaseAccordion :items="faqItems" />
         </div>
       </div>

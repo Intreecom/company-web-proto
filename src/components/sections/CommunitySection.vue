@@ -18,7 +18,7 @@ const features = [
   <section class="w-full bg-surface-1 py-section">
     <SiteContainer>
       <div class="flex flex-col gap-8 lg:flex-row lg:gap-6">
-        <div class="flex flex-1 flex-col items-start">
+        <div v-reveal class="flex flex-1 flex-col items-start">
           <SectionTitle
             badge="Community"
             heading="Build a home for every group"
@@ -39,7 +39,7 @@ const features = [
             </div>
           </div>
         </div>
-        <div class="flex flex-1 items-center justify-center">
+        <div v-reveal="{ delay: 0.15 }" class="flex flex-1 items-center justify-center">
           <div class="flex h-[280px] w-full items-center justify-center rounded-[var(--radius-md)] bg-surface-2 lg:h-[400px]">
             <p class="font-body text-body font-medium text-text-body-muted">[Community Screenshot]</p>
           </div>

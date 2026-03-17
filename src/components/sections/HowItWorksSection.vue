@@ -24,13 +24,15 @@ const steps = [
 <template>
   <section class="w-full bg-surface-1 py-section">
     <SiteContainer>
-      <SectionTitle
-        badge="Steps"
-        heading="How it works"
-        subheading="Our tool helps you build a community, create membership programs with perks to enjoy and share."
-        :center-on-mobile="true"
-      />
-      <div class="mt-title-gap flex flex-col gap-[var(--bento-grid-gap,4px)] md:flex-row">
+      <div v-reveal>
+        <SectionTitle
+          badge="Steps"
+          heading="How it works"
+          subheading="Our tool helps you build a community, create membership programs with perks to enjoy and share."
+          :center-on-mobile="true"
+        />
+      </div>
+      <div v-reveal="{ stagger: 0.12 }" class="mt-title-gap flex flex-col gap-[var(--bento-grid-gap,4px)] md:flex-row">
         <div
           v-for="step in steps"
           :key="step.number"

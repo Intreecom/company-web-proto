@@ -18,7 +18,7 @@ const cards = [
 <template>
   <section class="w-full bg-surface-1 py-section">
     <SiteContainer>
-      <div class="flex flex-col gap-[var(--bento-grid-gap,4px)] md:flex-row">
+      <div v-reveal="{ stagger: 0.15 }" class="flex flex-col gap-[var(--bento-grid-gap,4px)] md:flex-row">
         <div
           v-for="card in cards"
           :key="card.heading"

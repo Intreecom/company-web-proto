@@ -55,13 +55,15 @@ const plans = [
 <template>
   <section id="pricing" class="w-full bg-surface-1 py-section">
     <SiteContainer>
-      <SectionTitle
-        badge="Pricing"
-        heading="Choose the best plan for you"
-        subheading="Simple, transparent pricing that grows with you. Try the Free plan and upgrade as per your needs."
-        :center-on-mobile="true"
-      />
-      <div class="mt-title-gap flex flex-col gap-[var(--bento-grid-gap,4px)] md:flex-row">
+      <div v-reveal>
+        <SectionTitle
+          badge="Pricing"
+          heading="Choose the best plan for you"
+          subheading="Simple, transparent pricing that grows with you. Try the Free plan and upgrade as per your needs."
+          :center-on-mobile="true"
+        />
+      </div>
+      <div v-reveal="{ stagger: 0.12 }" class="mt-title-gap flex flex-col gap-[var(--bento-grid-gap,4px)] md:flex-row">
         <div
           v-for="plan in plans"
           :key="plan.name"

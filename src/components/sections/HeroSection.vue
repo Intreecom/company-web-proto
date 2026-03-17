@@ -7,7 +7,7 @@ import BaseButton from '@/components/base/BaseButton.vue'
   <section class="w-full bg-surface-1 pt-[calc(var(--spacing-section)+70px)] pb-section sm:pt-[calc(var(--spacing-section)+76px)]">
     <SiteContainer>
       <div class="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-6">
-        <div class="flex flex-1 flex-col items-center gap-6 text-center sm:gap-8 lg:items-start lg:text-left">
+        <div v-reveal="{ duration: 0.8 }" class="flex flex-1 flex-col items-center gap-6 text-center sm:gap-8 lg:items-start lg:text-left">
           <h1 class="font-heading text-display font-bold leading-[1.1] tracking-[-1px] text-text-heading">
             Discover the power of sharing
           </h1>
@@ -19,7 +19,7 @@ import BaseButton from '@/components/base/BaseButton.vue'
             <BaseButton variant="secondary">Talk to Sales</BaseButton>
           </div>
         </div>
-        <div class="flex w-full flex-1 items-center justify-center">
+        <div v-reveal="{ delay: 0.3, duration: 0.8 }" class="flex w-full flex-1 items-center justify-center">
           <div class="flex h-[320px] w-[220px] items-center justify-center rounded-[var(--radius-xxl)] bg-surface-2 sm:h-[400px] sm:w-[260px] lg:h-[500px] lg:w-[280px]">
             <p class="font-body text-body font-medium text-text-body-muted">[App Mockup]</p>
           </div>
