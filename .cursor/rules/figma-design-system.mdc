@@ -1,0 +1,373 @@
+---
+description: Rules for implementing Figma designs using the Figma MCP server. Covers component organization, styling conventions, design tokens, asset handling, and the required Figma-to-code workflow for the Planar marketing site.
+globs: ["src/**/*.vue", "src/**/*.js", "src/**/*.css"]
+alwaysApply: false
+---
+
+# Planar Design System Rules
+
+## Project Stack
+
+- **Framework**: Vue 3 (Composition API with `<script setup>`, JavaScript — not TypeScript)
+- **Styling**: Tailwind CSS v4 via `@tailwindcss/vite` plugin — configure tokens with `@theme` in CSS, not a JS config
+- **Build**: Vite 7
+- **Routing**: Vue Router 5
+- **Path alias**: `@/*` maps to `./src/*`
+
+## Figma Source
+
+- **File**: Planar (`Djq0dCduNhN43H43AD7tQc`)
+- **Pages canvas node**: `108:4984`
+- **Font**: Poppins (all weights) — load via Google Fonts or self-host in `src/assets/fonts/`
+
+---
+
+## Figma MCP Integration Rules
+
+### Required Flow (do not skip)
+
+1. Run `get_design_context` first to fetch the structured representation for the exact node(s)
+2. If the response is too large or truncated, run `get_metadata` to get the high-level node map, then re-fetch only the required node(s) with `get_design_context`
+3. Run `get_screenshot` for a visual reference of the node variant being implemented
+4. Only after you have both `get_design_context` and `get_screenshot`, download any assets needed and start implementation
+5. **Convert** the React + Tailwind output into Vue 3 `<script setup>` + `<template>` + `<style scoped>` using Tailwind utility classes
+6. Validate against the Figma screenshot for 1:1 visual parity before marking complete
+
+### Implementation Rules
+
+- IMPORTANT: Treat Figma MCP output (React + Tailwind) as a design reference, not final code
+- Convert React JSX to Vue `<template>` syntax and Composition API patterns
+- Reuse existing components from `src/components/` instead of duplicating
+- IMPORTANT: Use CSS custom properties defined in `src/assets/main.css` for all design tokens — never hardcode hex colors, font sizes, or spacing values
+- Respect existing routing, composable, and data-fetching patterns
+- Strive for 1:1 visual parity with the Figma design
+- Validate the final UI against the Figma screenshot for both look and behavior
+
+---
+
+## Component Organization
+
+### Directory Structure
+
+```
+src/
+├── assets/
+│   ├── main.css              # Tailwind + @theme tokens
+│   ├── fonts/                # Self-hosted Poppins font files
+│   └── images/               # Static images and SVGs
+├── components/
+│   ├── base/                 # Primitive UI elements (Button, Badge, Input, Icon wrappers)
+│   ├── layout/               # Structural components (Nav, Footer, Container, Section)
+│   ├── sections/             # Page section blocks (Hero, Features, Pricing, CTA, FAQ, etc.)
+│   └── content/              # Content display (Quote, Metric, NewsItem, Avatar, etc.)
+├── composables/              # Reusable composition functions
+├── pages/                    # Route-level page components
+├── router/
+│   └── index.js
+└── main.js
+```
+
+### Naming Conventions
+
+- Components: PascalCase filenames (`NavIsland.vue`, `HeroSection.vue`)
+- Composables: camelCase with `use` prefix (`useScrollAnimation.js`)
+- Pages: PascalCase matching route name (`HomePage.vue`, `PricingPage.vue`)
+- IMPORTANT: All components must be single-file `.vue` components using `<script setup>`
+
+### Component Structure (SFC order)
+
+```vue
+<script setup>
+// 1. imports
+// 2. props / emits
+// 3. composables
+// 4. reactive state
+// 5. computed / watchers
+// 6. methods
+</script>
+
+<template>
+  <!-- single root element preferred -->
+</template>
+
+<style scoped>
+/* component-specific overrides only — prefer Tailwind utilities */
+</style>
+```
+
+---
+
+## Design Tokens
+
+IMPORTANT: All tokens below must be defined in `src/assets/main.css` using Tailwind CSS v4 `@theme` syntax. Never hardcode raw values in components.
+
+### Colors
+
+```css
+@theme {
+  /* Brand */
+  --color-brand-primary: #0a0a0a;
+  --color-brand-accent: #6b57c0;
+  --color-brand-accent-gradient-dark: #4530a6;
+  --color-brand-accent-gradient-light: #8774d4;
+
+  /* Surfaces */
+  --color-surface-1: #fafafa;
+  --color-surface-2: #f5f5f5;
+  --color-surface-3: #e5e5e5;
+  --color-surface-4: #d4d4d4;
+
+  /* Text */
+  --color-text-heading: #1c1917;
+  --color-text-heading-muted: #1c1917b2;
+  --color-text-body: #0a0a0a;
+  --color-text-body-muted: #0a0a0ab2;
+
+  /* Borders */
+  --color-border-default: #0000001f;
+
+  /* Neutrals */
+  --color-neutral-0: #ffffff;
+  --color-neutral-1000: #000000;
+
+  /* Buttons */
+  --color-button-bg-primary: #6b57c0;
+  --color-button-text-primary: #ffffff;
+  --color-button-stroke: #6b57c0;
+
+  /* Icons */
+  --color-icon-default: #1c1917;
+}
+```
+
+### Typography
+
+```css
+@theme {
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+
+  /* Type scale */
+  --text-display: 64px;   /* Bold 700, line-height 1.1, letter-spacing -1px */
+  --text-h1: 45px;        /* Bold 700, line-height 1.2, letter-spacing -1px */
+  --text-h2: 38px;        /* SemiBold 600, line-height 1.3 */
+  --text-h3: 32px;        /* SemiBold 600, line-height 1.2 */
+  --text-h4: 27px;        /* SemiBold 600, line-height 1.2 */
+  --text-h5: 23px;        /* SemiBold 600, line-height 1.25 */
+  --text-lead: 17px;      /* Medium 500, line-height 1.3 */
+  --text-body: 13px;      /* Medium 500, line-height 1.37 */
+  --text-small: 11px;     /* Medium 500, line-height 1.37 */
+}
+```
+
+### Spacing
+
+```css
+@theme {
+  --spacing-1: 3px;
+  --spacing-2: 6px;
+  --spacing-3: 9px;
+  --spacing-4: 12px;
+  --spacing-5: 18px;
+  --spacing-6: 24px;
+  --spacing-7: 36px;
+  --spacing-8: 48px;
+  --spacing-11: 96px;
+
+  /* Semantic spacing */
+  --spacing-section: 84px;
+  --spacing-title-gap: 48px;
+  --spacing-module-gap: 24px;
+  --spacing-box-padding: 18px;
+}
+```
+
+### Border Radius
+
+```css
+@theme {
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-xxl: 30px;
+  --radius-full: 200px;
+}
+```
+
+### Grid & Layout
+
+```css
+@theme {
+  --grid-desktop: 1440px;
+  --grid-container: 1080px;
+  --grid-gutter: 24px;
+  --grid-col-3: 252px;
+  --grid-col-4: 344px;
+  --grid-col-5: 436px;
+  --grid-col-8: 712px;
+  --grid-col-9: 804px;
+}
+```
+
+### Buttons
+
+```css
+@theme {
+  --button-height-sm: 36px;
+  --button-height-md: 48px;
+  --button-padding-md: 24px;
+  --button-padding-lg: 36px;
+  --button-radius: 200px;
+}
+```
+
+### Icons
+
+```css
+@theme {
+  --icon-xs: 12px;
+  --icon-sm: 18px;
+  --icon-md: 24px;
+  --icon-lg: 36px;
+  --icon-stroke: 1.5px;
+}
+```
+
+### Forms
+
+```css
+@theme {
+  --input-height: 48px;
+  --input-padding: 12px;
+  --input-radius: 6px;
+}
+```
+
+### Effects
+
+- **Frosted Glass**: `backdrop-blur-[48px]` with `bg-white/70` (`#ffffffb2`)
+
+---
+
+## Styling Rules
+
+- IMPORTANT: Use Tailwind CSS v4 utility classes in templates — do not use inline `style` attributes unless necessary for dynamic gradients
+- IMPORTANT: Never hardcode colors — always reference the theme tokens (e.g., `bg-surface-1`, `text-text-heading`)
+- Use `@theme` in `src/assets/main.css` for all token definitions
+- Use `<style scoped>` for any complex or component-specific styles not expressible in utilities
+- For the brand gradient button, use a reusable utility class or component:
+  ```css
+  .btn-gradient {
+    background-image: linear-gradient(to right, var(--color-brand-accent-gradient-dark), var(--color-brand-accent-gradient-light));
+  }
+  ```
+- Responsive breakpoints: design is desktop-first at 1440px. Adapt downward for tablet and mobile.
+
+---
+
+## Figma Component → Vue Component Mapping
+
+### Page-level Sections (in `src/components/sections/`)
+
+| Figma Component          | Vue Component File          |
+|--------------------------|-----------------------------|
+| Hero 01–12               | `HeroSection.vue` (with variant prop) |
+| Features Large 01–13     | `FeaturesLargeSection.vue`  |
+| Features Small 01–08     | `FeaturesSmallSection.vue`  |
+| Metrics 01–10            | `MetricsSection.vue`        |
+| Pricing 01–06            | `PricingSection.vue`        |
+| FAQ 01–03                | `FaqSection.vue`            |
+| CTA 01–03                | `CtaSection.vue`            |
+| Quotes                   | `QuotesSection.vue`         |
+| Logos 01–05              | `LogosSection.vue`          |
+| Company 01–21            | `CompanySection.vue`        |
+| Contact 01–07            | `ContactSection.vue`        |
+| Video 01–03              | `VideoSection.vue`          |
+| Misc 01–07               | `MiscSection.vue`           |
+
+### Layout Components (in `src/components/layout/`)
+
+| Figma Component          | Vue Component File          |
+|--------------------------|-----------------------------|
+| Nav (Island / Center / Notch) | `AppNav.vue`           |
+| Announcement             | `AnnouncementBar.vue`       |
+| Footer 1 / Footer 2     | `AppFooter.vue`             |
+| Container (1080px)       | `SiteContainer.vue`         |
+| Dropdown Wide/Medium/Small | `NavDropdown.vue`         |
+
+### Base Components (in `src/components/base/`)
+
+| Figma Component          | Vue Component File          |
+|--------------------------|-----------------------------|
+| Base/Button              | `BaseButton.vue` (props: `variant`, `size`) |
+| Base/Links/Arrow link    | `ArrowLink.vue`             |
+| Badge                    | `BaseBadge.vue`             |
+| Forms/Input              | `BaseInput.vue`             |
+| Lists/Bullet List        | `BulletList.vue`            |
+| Accordion                | `BaseAccordion.vue`         |
+| Tabs (Horizontal/Vertical) | `BaseTabs.vue`           |
+| Box Layout               | `BoxLayout.vue`             |
+| Color Scheme Toggle      | `ColorSchemeToggle.vue`     |
+
+### Content Components (in `src/components/content/`)
+
+| Figma Component          | Vue Component File          |
+|--------------------------|-----------------------------|
+| Text Item / Heading, Text | `HeadingText.vue`          |
+| Typography / Generic Text | `BodyText.vue`             |
+| Titles / Stack / Double Line | `SectionTitle.vue`      |
+| Metrics / Metric, Text   | `MetricDisplay.vue`        |
+| People / Avatar variants  | `AvatarCard.vue`          |
+| News Item                | `NewsCard.vue`              |
+| Brand Logo Wrap          | `BrandLogo.vue`             |
+| Social / Icon, Label     | `SocialLink.vue`            |
+| Tile variants            | `ContentTile.vue`           |
+
+---
+
+## Asset Handling
+
+- IMPORTANT: If the Figma MCP server returns a localhost source for an image or SVG, use that source directly
+- IMPORTANT: DO NOT import/add new icon packages — all icons come from the Figma payload
+- IMPORTANT: DO NOT use or create placeholder assets if a localhost source is provided
+- Store downloaded static assets in `src/assets/images/`
+- SVG icons should be inlined as Vue components in `src/components/base/icons/`
+- Use `<img>` with proper `alt` text for raster images; lazy-load images below the fold
+
+---
+
+## Pages & Routing
+
+The Figma file defines these page types (implement as routes):
+
+| Page             | Route Path           | Component File       |
+|------------------|----------------------|----------------------|
+| Home             | `/`                  | `HomePage.vue`       |
+| Features         | `/features`          | `FeaturesPage.vue`   |
+| Pricing          | `/pricing`           | `PricingPage.vue`    |
+| Customers        | `/customers`         | `CustomersPage.vue`  |
+| Customer Story   | `/customers/:slug`   | `CustomerStoryPage.vue` |
+| Integrations     | `/integrations`      | `IntegrationsPage.vue` |
+| Integration      | `/integrations/:slug`| `IntegrationPage.vue` |
+| About            | `/about`             | `AboutPage.vue`      |
+| Careers          | `/careers`           | `CareersPage.vue`    |
+| Career           | `/careers/:slug`     | `CareerPage.vue`     |
+| Team Member      | `/team/:slug`        | `TeamMemberPage.vue` |
+| News             | `/news`              | `NewsPage.vue`       |
+| Article          | `/news/:slug`        | `ArticlePage.vue`    |
+| FAQ              | `/faq`               | `FaqPage.vue`        |
+| Request Demo     | `/demo`              | `RequestDemoPage.vue`|
+| Terms            | `/terms`             | `TermsPage.vue`      |
+
+---
+
+## Project-Specific Conventions
+
+- Use Vue Router `<RouterView>` in `App.vue` for page rendering
+- Lazy-load page components with dynamic imports: `() => import('@/pages/HomePage.vue')`
+- IMPORTANT: All interactive states (hover, focus, active) must follow the design token system
+- Accessibility: all interactive elements must have visible focus indicators, proper `aria-` attributes, and keyboard navigation
+- The desktop container is 1080px centered within a 1440px viewport with 180px side margins
+- Section vertical padding is 84px (`--spacing-section`)
+- The grid gutter is 24px (`--grid-gutter`)
+- The bento/card grid uses a 4px gap with 12px outer radius

@@ -1,0 +1,46 @@
+---
+description: 
+alwaysApply: true
+---
+
+---
+description: Vue 3 skill routing — use when writing, editing or reviewing any Vue component, composable, route or store
+globs: ["**/*.vue", "**/composables/**", "**/router/**", "**/stores/**"]
+alwaysApply: false
+---
+
+This project has Vue 3 agent skills installed. Automatically apply the
+relevant skill(s) below based on the task — do not wait for the user to
+invoke them manually.
+
+## When to apply each skill
+
+**vue-best-practices**
+Apply whenever writing or reviewing any Vue 3 component. Covers reactivity
+pitfalls, ref vs shallowRef, template patterns, and performance. Use this
+as the baseline for all component work.
+
+**vue-router-best-practices**
+Apply whenever creating or editing anything in src/router/ or when a
+component uses useRoute, useRouter, navigation guards, or route params.
+
+**vue-debug-guides**
+Apply when the user reports an error, unexpected behaviour, or asks why
+something isn't working. Covers runtime errors, async failures, and
+SSR/hydration issues.
+
+**vue-pinia-best-practices**
+Apply if the project ever adopts Pinia for state management. Not currently
+in use — do not suggest adding Pinia unless the user asks.
+
+**create-adaptable-composable**
+Apply when creating any composable in src/composables/. Ensures inputs
+use MaybeRef/MaybeRefOrGetter patterns for reactivity flexibility.
+
+**vue-testing-best-practices**
+Apply only when the user explicitly asks for tests. Not a current priority.
+
+## General rules
+- When in doubt, default to vue-best-practices first
+- For new components, combine vue-best-practices + create-adaptable-composable if composables are involved
+- Never install new skills without explicit user approval
