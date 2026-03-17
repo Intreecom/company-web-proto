@@ -87,10 +87,7 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="fixed top-0 left-0 z-50 w-full transition-transform duration-400 ease-out"
-    :class="[
-      isScrollingDown && isScrolled && !isMenuOpen ? '-translate-y-full' : 'translate-y-0',
-    ]"
+    class="fixed top-0 left-0 z-50 w-full"
   >
     <div class="flex justify-center px-4 pt-3 sm:px-6 sm:pt-4">
       <!-- Nav Island -->

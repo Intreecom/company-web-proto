@@ -43,7 +43,7 @@ const columns = [
         <a href="/" class="flex items-center">
           <img :src="logoSrc" alt="intree" class="h-[15px] w-auto" />
         </a>
-        <p class="mt-4 max-w-[var(--grid-col-4)] font-body text-body font-medium leading-[1.37] text-text-body-muted">
+        <p class="mt-4 max-w-[var(--grid-col-4)] font-body text-body font-medium leading-[1.37] text-text-body">
           A space to share and connect. No ads, data-mining or algorithms.
         </p>
       </div>

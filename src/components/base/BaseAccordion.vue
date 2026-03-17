@@ -23,15 +23,15 @@ function toggle(index) {
       class="w-full border-b border-border-default"
     >
       <button
-        class="flex w-full items-center justify-between py-5 text-left"
+        class="group flex w-full cursor-pointer items-center justify-between py-5 text-left transition-opacity duration-300 hover:opacity-60"
         :aria-expanded="openIndex === i"
         @click="toggle(i)"
       >
-        <span class="font-body text-body font-medium leading-[1.37] text-text-body pr-6">
+        <span class="pr-6 font-body text-body font-medium leading-[1.37] text-text-body">
           {{ item.question }}
         </span>
         <svg
-          class="size-[var(--icon-sm)] shrink-0 text-icon-default transition-transform duration-200"
+          class="size-[var(--icon-sm)] shrink-0 text-icon-default transition-all duration-200"
           :class="{ 'rotate-180': openIndex === i }"
           viewBox="0 0 24 24"
           fill="none"
@@ -42,12 +42,16 @@ function toggle(index) {
         </svg>
       </button>
       <div
-        v-show="openIndex === i"
-        class="pb-7 pr-8"
+        class="grid transition-[grid-template-rows] duration-300 ease-out"
+        :class="openIndex === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
       >
-        <p class="font-body text-body font-medium leading-[1.37] text-text-body-muted">
-          {{ item.answer }}
-        </p>
+        <div class="overflow-hidden">
+          <div class="pb-5 pr-8 sm:pb-7">
+            <p class="font-body text-body font-medium leading-[1.37] text-text-body">
+              {{ item.answer }}
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>

@@ -43,7 +43,7 @@ const cards = [
           <h3 class="font-heading text-h5 font-semibold leading-[1.25] text-text-heading">
             {{ card.title }}
           </h3>
-          <p class="font-body text-body font-medium leading-[1.37] text-text-body-muted">
+          <p class="font-body text-body font-medium leading-[1.37] text-text-body">
             {{ card.body }}
           </p>
         </div>

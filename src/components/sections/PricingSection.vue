@@ -81,11 +81,11 @@ const plans = [
                 </h3>
                 <BaseBadge v-if="plan.popular" label="Popular" />
               </div>
-              <p class="font-heading text-h4 font-semibold leading-[1.2] text-text-body-muted">
+              <p class="font-heading text-h4 font-semibold leading-[1.2] text-text-body">
                 {{ plan.price }}
               </p>
             </div>
-            <p class="font-body text-body font-medium leading-[1.37] text-text-body-muted">
+            <p class="font-body text-body font-medium leading-[1.37] text-text-body">
               {{ plan.description }}
             </p>
             <div class="flex flex-col gap-3">
