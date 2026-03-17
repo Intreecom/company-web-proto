@@ -11,7 +11,7 @@ import BaseButton from '@/components/base/BaseButton.vue'
           <h1 class="font-heading text-display font-bold leading-[1.1] tracking-[-1px] text-text-heading">
             Discover the power of sharing
           </h1>
-          <p class="max-w-[var(--grid-col-5)] font-body text-lead font-medium leading-[1.3] text-text-body">
+          <p class="max-w-[var(--grid-col-5)] font-body text-lead font-medium leading-[1.4] text-text-body">
             Invite ambassadors to share perks that ignite action, spark connection, and leave a lasting personal impression.
           </p>
           <div class="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">

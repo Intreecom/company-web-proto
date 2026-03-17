@@ -33,7 +33,7 @@ const features = [
               <h4 class="font-heading text-lead font-semibold leading-[1.3] text-text-heading">
                 {{ feat.title }}
               </h4>
-              <p class="font-body text-body font-medium leading-[1.37] text-text-body">
+              <p class="font-body text-body font-medium leading-[1.4] text-text-body">
                 {{ feat.body }}
               </p>
             </div>

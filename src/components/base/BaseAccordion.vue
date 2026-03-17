@@ -27,7 +27,7 @@ function toggle(index) {
         :aria-expanded="openIndex === i"
         @click="toggle(i)"
       >
-        <span class="pr-6 font-body text-body font-medium leading-[1.37] text-text-body">
+        <span class="pr-6 font-body text-body font-medium leading-[1.4] text-text-body">
           {{ item.question }}
         </span>
         <svg
@@ -47,7 +47,7 @@ function toggle(index) {
       >
         <div class="overflow-hidden">
           <div class="pb-5 pr-8 sm:pb-7">
-            <p class="font-body text-body font-medium leading-[1.37] text-text-body">
+            <p class="font-body text-body font-medium leading-[1.4] text-text-body">
               {{ item.answer }}
             </p>
           </div>

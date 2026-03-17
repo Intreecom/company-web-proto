@@ -45,8 +45,8 @@
   --text-h4: 27px;
   --text-h5: 23px;
   --text-lead: 17px;
-  --text-body: 13px;
-  --text-small: 11px;
+  --text-body: 14px;
+  --text-small: 12px;
 
   /* Spacing */
   --spacing-1: 3px;
@@ -110,8 +110,8 @@
   --text-h4: 20px;
   --text-h5: 18px;
   --text-lead: 16px;
-  --text-body: 14px;
-  --text-small: 13px;
+  --text-body: 15px;
+  --text-small: 14px;
 
   --spacing-section: 60px;
   --spacing-title-gap: 36px;
@@ -132,8 +132,8 @@
     --text-h4: 22px;
     --text-h5: 20px;
     --text-lead: 18px;
-    --text-body: 16px;
-    --text-small: 14px;
+    --text-body: 17px;
+    --text-small: 15px;
 
     --spacing-section: 72px;
     --spacing-title-gap: 42px;
@@ -155,8 +155,8 @@
     --text-h4: 27px;
     --text-h5: 23px;
     --text-lead: 17px;
-    --text-body: 13px;
-    --text-small: 11px;
+    --text-body: 14px;
+    --text-small: 12px;
 
     --spacing-section: 84px;
     --spacing-title-gap: 48px;

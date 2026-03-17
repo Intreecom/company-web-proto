@@ -85,7 +85,7 @@ const plans = [
                 {{ plan.price }}
               </p>
             </div>
-            <p class="font-body text-body font-medium leading-[1.37] text-text-body">
+            <p class="font-body text-body font-medium leading-[1.4] text-text-body">
               {{ plan.description }}
             </p>
             <div class="flex flex-col gap-3">
@@ -95,7 +95,7 @@ const plans = [
                 class="flex items-center gap-4"
               >
                 <span class="size-[6px] shrink-0 rounded-full bg-brand-primary" />
-                <span class="font-body text-body font-medium leading-[1.37] text-text-body">{{ feat }}</span>
+                <span class="font-body text-body font-medium leading-[1.4] text-text-body">{{ feat }}</span>
               </div>
             </div>
             <div class="mt-auto pt-4">

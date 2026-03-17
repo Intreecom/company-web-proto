@@ -45,7 +45,7 @@ const steps = [
             <h3 class="font-heading text-h5 font-semibold leading-[1.25] text-text-heading">
               {{ step.title }}
             </h3>
-            <p class="font-body text-body font-medium leading-[1.37] text-text-body">
+            <p class="font-body text-body font-medium leading-[1.4] text-text-body">
               {{ step.body }}
             </p>
           </div>

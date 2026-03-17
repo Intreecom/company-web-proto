@@ -37,7 +37,7 @@ defineProps({
     </h2>
     <p
       v-if="subheading"
-      class="font-body text-lead font-medium leading-[1.3] text-text-body"
+      class="font-body text-lead font-medium leading-[1.4] text-text-body"
       :class="[maxWidth || 'max-w-[var(--grid-col-8)]']"
     >
       {{ subheading }}
